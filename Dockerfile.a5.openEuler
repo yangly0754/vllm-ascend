@@ -170,6 +170,10 @@ ENV DG_JIT_CACHE_DIR="/tmp/deep_gemm_jit:/opt/deep-build-cache/dg_jit" \
     EP_JIT_CACHE_DIR="/tmp/deep_ep_jit:/opt/deep-build-cache/ep_jit" \
     TILELANG_CACHE_DIR="/opt/deep-build-cache/tilelang"
 
+# Persist CANN and NNAL environments for new interactive shells
+RUN echo 'source /usr/local/Ascend/ascend-toolkit/set_env.sh' >> ~/.bashrc && \
+    echo 'if [ -f /usr/local/Ascend/nnal/atb/set_env.sh ]; then source /usr/local/Ascend/nnal/atb/set_env.sh; fi' >> ~/.bashrc
+
 # Append `libascend_hal.so` path (devlib) to LD_LIBRARY_PATH
 RUN echo 'export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib' >> ~/.bashrc
 

@@ -45,6 +45,8 @@
         source /usr/local/Ascend/nnal/atb/set_env.sh
         ```
 
+    The `source` commands above only set the environment for the current shell session. After you open a new terminal or start a new container, source the CANN and NNAL `set_env.sh` scripts again before installing or running vLLM Ascend. To make the setup persistent, source the scripts from your shell startup file (for example, `~/.bashrc`) or from the container entrypoint, or pass the required variables explicitly when starting the container.
+
     #### Install vLLM and vLLM Ascend {: #installation-base-environment-install }
 
 {% filter indent(4, true) %}{% include "getting_started/installation/install_vllm_ascend.inc.md" %}{% endfilter %}

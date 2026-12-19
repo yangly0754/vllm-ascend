@@ -50,6 +50,8 @@
         npu-smi info
         ```
 
+        Images built from this repository's Dockerfiles source the CANN and NNAL `set_env.sh` scripts from `~/.bashrc`, so new interactive shell sessions load these environments automatically. For other images or an existing CANN installation, `source` only sets the environment for the current shell session; a new terminal, a new `docker exec` session, or a restarted container does not inherit these variables, so source both `set_env.sh` scripts again before installing or running vLLM Ascend. To make the setup persistent, source the scripts from your shell startup file (for example, `~/.bashrc`) or from the container entrypoint, or pass the required variables explicitly when starting the container.
+
     #### Install vLLM and vLLM Ascend {: #installation-existing-cann-install }
 
 {% filter indent(4, true) %}{% include "getting_started/installation/install_vllm_ascend.inc.md" %}{% endfilter %}
